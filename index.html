@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE GLOBAL | Courier Delivery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#17243b}
+header{background:#071a35;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-size:19px;font-weight:bold;letter-spacing:1px}
+.brand span{display:block;color:#d6ad57;font-size:12px;margin-top:5px}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{background:linear-gradient(120deg,#071a35,#173c68);color:white;padding:75px 8%;text-align:center}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{line-height:1.7;color:#dce5f2}
+.gold{color:#e4bd69}
+.btn{display:inline-block;background:#d6ad57;color:#071a35;padding:14px 24px;border:0;border-radius:5px;font-weight:bold;text-decoration:none;cursor:pointer;margin-top:15px}
+section{padding:45px 8%;text-align:center}
+section h2{color:#102b50}
+.track{max-width:540px;margin:20px auto;background:white;padding:28px;border-radius:10px;box-shadow:0 5px 25px #00000012}
+input{width:100%;padding:15px;margin:12px 0;border:1px solid #ccd3df;border-radius:5px;font-size:16px}
+.track button{width:100%}
+#message{margin-top:15px;color:#9b6414;line-height:1.5}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.service{background:white;padding:25px;border-radius:9px;box-shadow:0 3px 15px #0000000b}
+.service h3{color:#173c68}
+footer{background:#071a35;color:#dce5f2;text-align:center;padding:28px 10px;line-height:1.8}
+@media(max-width:600px){.hero h1{font-size:29px}nav{width:100%}nav a{margin-right:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">ELITE GLOBAL
+<span>DIPLOMATIC COURIER DELIVERY</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#tracking">Track Shipment</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Global Delivery.<br><span class="gold">Trusted Connections.</span></h1>
+<p>International shipping and courier services with a focus on reliable handling and customer support.</p>
+<a class="btn" href="#tracking">TRACK YOUR SHIPMENT</a>
+</div>
+
+<section id="tracking">
+<h2>Track Your Shipment</h2>
+<p>Enter your tracking number to check your shipment.</p>
+<div class="track">
+<input id="trackingNumber" type="text" placeholder="Enter tracking number">
+<button class="btn" onclick="trackShipment()">TRACK NOW</button>
+<div id="message"></div>
+</div>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="service">
+<h3>✈️ Air Courier</h3>
+<p>International air delivery solutions.</p>
+</div>
+<div class="service">
+<h3>📦 Package Delivery</h3>
+<p>Careful handling of parcels and shipments.</p>
+</div>
+<div class="service">
+<h3>🌍 Global Logistics</h3>
+<p>Shipping support for destinations worldwide.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Committed to Reliable Service</h2>
+<p>Our goal is to make shipping clear, convenient and dependable for every customer.</p>
+</section>
+
+<footer>
+<strong>ELITE GLOBAL DIPLOMATIC COURIER DELIVERY</strong>
+<br>International Shipping &amp; Package Tracking
+<br><small>©️ 2026 Elite Global. All rights reserved.</small>
+</footer>
+
+<script>
+function trackShipment(){
+const number=document.getElementById("trackingNumber").value.trim();
+const message=document.getElementById("message");
+if(!number){
+message.textContent="Please enter your tracking number.";
+return;
+}
+message.textContent="Live tracking is not connected yet. Please check back after our secure tracking system has been set up.";
+}
+</script>
+</body>
+</html>
