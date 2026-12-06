@@ -97,4 +97,74 @@ message.textContent="Live tracking is not connected yet. Please check back after
 }
 </script>
 </body>
-</html>
+</html><section id="receipt-generator" style="padding:25px;max-width:700px;margin:30px auto;background:#f4f7fb;border-radius:12px;font-family:Arial,sans-serif;">
+  <h2 style="text-align:center;color:#102b50;">📦 Package Receipt Generator</h2>
+  <p style="text-align:center;">Create and download a shipment receipt.</p>
+
+  <label>Sender's Name</label>
+  <input id="sender" placeholder="Enter sender's name" style="width:100%;padding:12px;margin:8px 0;">
+
+  <label>Receiver's Name</label>
+  <input id="receiver" placeholder="Enter receiver's name" style="width:100%;padding:12px;margin:8px 0;">
+
+  <label>Tracking Number</label>
+  <input id="tracking" placeholder="Enter tracking number" style="width:100%;padding:12px;margin:8px 0;">
+
+  <label>Package Description</label>
+  <input id="package" placeholder="Describe the package" style="width:100%;padding:12px;margin:8px 0;">
+
+  <label>Package Weight</label>
+  <input id="weight" placeholder="Enter weight (kg)" style="width:100%;padding:12px;margin:8px 0;">
+
+  <label>Delivery Charges</label>
+  <input id="charges" type="number" placeholder="Enter charges" style="width:100%;padding:12px;margin:8px 0;">
+
+  <button onclick="generateReceipt()" style="width:100%;padding:14px;background:#102b50;color:white;border:0;border-radius:8px;margin-top:15px;font-size:16px;">
+    Download PDF Receipt
+  </button>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+function generateReceipt() {
+  const fields = {
+    sender: document.getElementById("sender").value.trim(),
+    receiver: document.getElementById("receiver").value.trim(),
+    tracking: document.getElementById("tracking").value.trim(),
+    package: document.getElementById("package").value.trim(),
+    weight: document.getElementById("weight").value.trim(),
+    charges: document.getElementById("charges").value.trim()
+  };
+
+  if (Object.values(fields).some(value => !value)) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  if (!window.jspdf) {
+    alert("PDF library could not load. Please check your internet connection.");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(20);
+  doc.text("ELITE GLOBAL COURIER", 20, 25);
+  doc.setFontSize(16);
+  doc.text("PACKAGE RECEIPT", 20, 40);
+
+  doc.setFontSize(11);
+  doc.text("Receipt Date: " + new Date().toLocaleDateString(), 20, 55);
+  doc.text("Sender: " + fields.sender, 20, 75);
+  doc.text("Receiver: " + fields.receiver, 20, 90);
+  doc.text("Tracking Number: " + fields.tracking, 20, 105);
+  doc.text("Package: " + fields.package, 20, 120);
+  doc.text("Weight: " + fields.weight, 20, 135);
+  doc.text("Delivery Charges: " + fields.charges, 20, 150);
+
+  doc.text("Thank you for choosing Elite Global Courier.", 20, 180);
+  doc.save("Package-Receipt.pdf");
+}
+</script>
